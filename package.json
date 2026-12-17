@@ -1,6 +1,6 @@
 {
 	"name": "revlog-parser",
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"description": "Read REVLib status log files in TypeScript and JavaScript",
 	"homepage": "https://github.com/jonahsnider/revlog-parser#readme",
 	"license": "MIT",
