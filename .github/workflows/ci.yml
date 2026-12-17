@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ci:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@v7.0.1
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.23.1
+        with:
+          cache: true
+      - name: Build package
+        run: vp run build
+      - parallel:
+          - run: vp check
+          - run: vp exec knip
+          - run: vp test run
+          - run: vp run api:check

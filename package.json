@@ -1,0 +1,61 @@
+{
+	"name": "revlog-parser",
+	"version": "0.0.0",
+	"description": "Read REVLib status log files in TypeScript and JavaScript",
+	"homepage": "https://github.com/jonahsnider/revlog-parser#readme",
+	"license": "MIT",
+	"author": {
+		"name": "Jonah Snider",
+		"email": "jonah@jonahsnider.com",
+		"url": "https://jonahsnider.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/jonahsnider/revlog-parser.git"
+	},
+	"files": [
+		"dist",
+		"REV-LICENSE"
+	],
+	"type": "module",
+	"exports": {
+		".": "./dist/index.mjs",
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"api:check": "api-extractor run",
+		"api:update": "api-extractor run --local",
+		"bench": "vp run build && vp test bench",
+		"build": "pnpm generate && vp pack",
+		"check": "vp check",
+		"dev": "pnpm generate && vp pack --watch",
+		"prepare": "vp config",
+		"prepublishOnly": "pnpm build && pnpm api:check",
+		"test": "vp test run",
+		"generate": "node scripts/generate.ts && vp fmt src/layouts.ts",
+		"knip": "knip"
+	},
+	"devDependencies": {
+		"@codspeed/vitest-plugin": "6.1.1",
+		"@microsoft/api-extractor": "7.61.0",
+		"@rev-robotics/revlog-converter": "2.0.0",
+		"@types/node": "26.6.12",
+		"knip": "6.56.0",
+		"typescript": "7.0.2",
+		"vite-plus": "1.10.0",
+		"vitest": "5.1.2",
+		"wpilog-parser": "4.8.0"
+	},
+	"devEngines": {
+		"runtime": {
+			"name": "node",
+			"version": "26.x",
+			"onFail": "warn"
+		}
+	},
+	"packageManager": "pnpm@12.29.0",
+	"tsdocMetadata": "./dist/tsdoc-metadata.json"
+}
